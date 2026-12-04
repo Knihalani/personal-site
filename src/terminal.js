@@ -763,7 +763,7 @@ M.createTerminal = function createTerminal(opts){
   const TEXT = {
     about: () => [C.name, A.role, '', ...(A.body || []).map(p => wrapT(p))].filter(x => x != null).join('\n') + '\n',
     eden: () => [E.title || 'Eden', E.role, '', E.line, E.body ? '\n' + E.body : null, '', URLS.eden].filter(x => x != null).join('\n') + '\n',
-    j: () => [J.title || 'J', J.role, '', J.line, wrapT(J.body || ''), '', ...(J.facts || []).map(f => pad(f[0], 9) + f[1]), '', J.url].filter(x => x != null).join('\n') + '\n',
+    j: () => [J.title || 'Rionium', J.role, '', J.line, wrapT(J.body || ''), '', ...(J.facts || []).map(f => pad(f[0], 9) + f[1]), '', J.url].filter(x => x != null).join('\n') + '\n',
     links: () => LINKLIST().map(t => pad(t.name, 10) + t.url).join('\n') + '\n',
     writing: () => posts().length ? posts().map(p => [p.date, p.title, p.summary && wrapT(p.summary), p.html ? 'read ' + slugOf(p) : p.url].filter(Boolean).join('\n')).join('\n\n') + '\n' : 'nothing published yet\n',
   };
@@ -774,7 +774,7 @@ M.createTerminal = function createTerminal(opts){
     '## things to try', '',
     '  about       who ' + (C.name ? C.name.split(' ')[0] : 'Kaiav') + ' is',
     '  eden        ' + (E.line || E.title || 'Eden'),
-    '  j           ' + (J.title || 'J'),
+    '  j           ' + (J.title || 'Rionium'),
     ...(posts().length ? ['  writing     posts'] : []),
     '  links       LinkedIn, X and GitHub',
     '  contact     email addresses',
@@ -873,7 +873,7 @@ M.createTerminal = function createTerminal(opts){
     o.big(C.name || '', 'b').line([A.role || [E.role && 'Founder of ' + E.title, J.title].filter(Boolean).join(' \u00b7 '), 'n']);
     if (note && tight) o.line([note, 'd']); o.blank();
     if (note && !tight) o.line([note, 'd']).blank();
-    const items = [['about', 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is'], ['j', J.line || J.title || 'J'], ['eden', E.line || E.title || 'Eden'],
+    const items = [['about', 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is'], ['j', J.line || J.title || 'Rionium'], ['eden', E.line || E.title || 'Eden'],
       ...(posts().length ? [['writing', 'posts']] : []), ['contact', 'email addresses'], ['links', 'LinkedIn, X and GitHub'], ['games', 'snake, tetris, breakout, typing', 'play']];
     const m = { items, rows: [], sel: 0, top: o.rows[0] };
     const wide = tight;   // and one line a row, so the whole menu shows
@@ -950,7 +950,7 @@ M.createTerminal = function createTerminal(opts){
       return o.line(['see also  ', 'f'], ...chips(['contact', 'j', 'about'], 'n')).blank();
     },
     j(o){
-      o.blank().head('j', 'j.txt').blank().big(J.title || 'J').line([J.role || '', 'd']).blank()
+      o.blank().head('j', 'j.txt').blank().big(J.title || 'Rionium').line([J.role || '', 'd']).blank()
         .para(J.line || '', 'b').blank().para(J.body || '', 'n').blank();
       if (TAP && URLS.j) o.at(2, ['[ visit ' + bare(URLS.j) + ' ]', 'b', { url: URLS.j }]).blank();   // phones: one clear button, before the details
       o
@@ -1023,7 +1023,7 @@ M.createTerminal = function createTerminal(opts){
          opts and ex for the manual. Registered commands with the same name win. ---- */
   const B = {};
   const def = (name, d) => { B[name] = d; };
-  const doc = name => ({ g: 'read', desc: name === 'about' ? 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is' : name === 'eden' ? 'Eden. ' + (E.line || '') : name === 'j' ? J.title || 'J' : name === 'writing' ? 'posts' : 'LinkedIn, X and GitHub',
+  const doc = name => ({ g: 'read', desc: name === 'about' ? 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is' : name === 'eden' ? 'Eden. ' + (E.line || '') : name === 'j' ? J.title || 'Rionium' : name === 'writing' ? 'posts' : 'LinkedIn, X and GitHub',
     usage: name, run(argv, io){ if (io.tty){ const o = DOCS[name](out()); io.rich(o); if (o.lastCard && o.lastCard.acts.length) return io.pick(o.lastCard); } else io.write(TEXT[name]()); } });
   for (const n of ['about', 'j', 'eden', 'writing', 'links']) def(n, doc(n));
   def('open', { g: 'read', desc: 'open a link: a url, ' + OPEN.map(o => o.name).join(', '), usage: 'open <url | j | gh | linkedin | x>', ex: ['open j', 'open https://risingfounder.net'], run(argv, io){
@@ -2714,7 +2714,7 @@ M.createTerminal = function createTerminal(opts){
     const wv = (d, i, j, Q, b) => pz(Q, BQ(b) + Math.hypot(i - d[0], j - d[1]) * .1);   // a wave out of tube d
     /* the giant glyphs, 5x7, a row a string from the top; on the rows 7 (top) to 1 */
     const G57 = { 1: ['..X..', '.XX..', '..X..', '..X..', '..X..', '..X..', '.XXX.'], 6: ['..XX.', '.X...', 'X....', 'XXXX.', 'X...X', 'X...X', '.XXX.'],
-      J: ['..XXX', '...X.', '...X.', '...X.', 'X..X.', 'X..X.', '.XX..'] };
+      R: ['XXXX.', 'X...X', 'X...X', 'XXXX.', 'X..X.', 'X...X', 'X...X'] };
     const bit = (gl, c, j) => { const r = 7 - j; return r >= 0 && r < 7 && c >= 0 && c < 5 && gl[r][c] === 'X'; };
     const hold = (Q, a, b) => Q >= a && Q < b;
     function eqH(i, b){ const a = Math.abs(i), k = b % 4;   // the equalizer's height (rows from the bottom) in column i on beat b
@@ -2737,7 +2737,7 @@ M.createTerminal = function createTerminal(opts){
           const on = c < 5 ? bit(G57[1], c, j) : c > 5 && bit(G57[6], c - 6, j); if (!on) return 0;
           const at = BQ(4) + c * BT / 4; return Q < at ? 0 : .7 + .5 * (pz(Q, at) + pz(Q, BQ(6)) + pz(Q, BQ(7))); } },
       { b0: 8, pz: (i, j, Q) => { if (!hold(Q, BQ(8), BQ(12))) return 0; const b = Math.floor(Q / BT); return j >= LJB && j - LJB + 1 <= eqH(i, b) * (8 - LJB) / 9 ? .55 + .45 * pz(Q, BQ(b)) : 0; } },   // EQ
-      { b0: 12, pz: (i, j, Q) => { if (!hold(Q, BQ(12), BQ(16)) || !bit(G57.J, i + 2, j)) return 0; const at = BQ(12) + (i + 2) * BT / 4;   // J
+      { b0: 12, pz: (i, j, Q) => { if (!hold(Q, BQ(12), BQ(16)) || !bit(G57.R, i + 2, j)) return 0; const at = BQ(12) + (i + 2) * BT / 4;   // R (Rionium)
           return Q < at ? 0 : .7 + .5 * (pz(Q, at) + pz(Q, BQ(14)) + pz(Q, BQ(15))); } },
       { b0: 16, cell: (i, j, Q, o) => cut(o, Q, BQ(16)) },   // (inside J)
       { b0: 20, pz: (i, j, Q) => { let s = .6 * wv(DV1, i, j, Q, 20);   // REVEAL: a ring out of the dived tube becomes the planet's outline

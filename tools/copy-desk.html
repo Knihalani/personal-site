@@ -266,7 +266,7 @@ body.focusing{ overflow:hidden }
     </section>
 
     <section data-view="j">
-      <h2>J <button type="button" class="cmd" id="go-j" data-go="j" title="Show in the preview">j</button></h2>
+      <h2>Rionium <button type="button" class="cmd" id="go-j" data-go="j" title="Show in the preview">j</button></h2>
       <div class="row">
         <label><b>Title</b><input id="j_title" data-k="j.title"></label>
         <label><b>Your role</b><input id="j_role" data-k="j.role"></label>
@@ -446,15 +446,15 @@ body.focusing{ overflow:hidden }
 <script type="module">
 const DEFAULTS = {
   name: 'Kaiav Nihalani',
-  about: { role: 'Co-founder of J · Founder of Eden', body: ['[A longer bio is coming soon.]'] },
+  about: { role: 'Co-founder of Rionium · Founder of Eden', body: ['[A longer bio is coming soon.]'] },
   eden: { role: 'Founder', line: 'Context for agents.', body: '' },
-  j: { title: 'J: Rising Founder', role: 'Co-founder, with Jose Cruz-Lopez', line: 'An early chance for extraordinary founders.',
+  j: { title: 'Rionium', role: 'Co-founder, with Jose Cruz-Lopez', line: 'An early chance for extraordinary founders.',
     body: 'A free, remote, three-month program for ambitious founders aged 23 and under, anywhere in the world.',
     facts: [['length', 'three months'], ['where', 'remote, anywhere'], ['who', 'founders aged 23 and under'], ['cost', 'no fee, no equity']],
     url: 'https://risingfounder.net' },
   writing: { posts: [] },
   links: { linkedin: 'https://www.linkedin.com/in/kaiav-nihalani-594703356/', x: 'https://x.com/KaiavRNihalani', github: 'https://github.com/knihalani/personal-site' },
-  contact: [{ label: 'J', email: 'kaiav@risingfounder.net' }, { label: 'Everything else', email: 'kaiav.nihalani@gmail.com' }],
+  contact: [{ label: 'Rionium', email: 'kaiav@risingfounder.net' }, { label: 'Everything else', email: 'kaiav.nihalani@gmail.com' }],
   notes: ['ship it.\nthen ship\nthe next one', 'ask better\nquestions', 'sleep >\ncoffee', 'call home'],
   memo: ''
 };
@@ -479,7 +479,7 @@ function fill(){
   /* facts and emails: one compact row each, headed once */
   $('#facts').innerHTML = C.j.facts.length ? '<div class="grid"><span class="gh" aria-hidden="true">Card label</span><span class="gh" aria-hidden="true">Value</span><span></span>'
     + C.j.facts.map((f, i) => `<input id="fa${i}" data-f="0" data-i="${i}" value="${esc(f[0])}" aria-label="Fact ${i + 1} label" spellcheck="false"><input id="fb${i}" data-f="1" data-i="${i}" value="${esc(f[1])}" aria-label="Fact ${i + 1} value"><button type="button" class="x" id="del-facts-${i}" data-del="facts" data-i="${i}" aria-label="Remove fact ${i + 1}${f[0] ? ': ' + esc(f[0]) : ''}" title="Remove">×</button>`).join('') + '</div>'
-    : '<p class="hint">No facts: the J card shows only your role and the site.</p>';
+    : '<p class="hint">No facts: the Rionium card shows only your role and the site.</p>';
   $('#emails').innerHTML = '<div class="grid fixed"><span class="gh" aria-hidden="true">Contact label</span><span class="gh" aria-hidden="true">Email</span>'
     + C.contact.map((e, i) => `<input id="el${i}" data-f="label" data-i="${i}" value="${esc(e.label)}" aria-label="Contact ${i + 1} label"><input id="ee${i}" class="mono" type="email" spellcheck="false" data-f="email" data-i="${i}" value="${esc(e.email)}" aria-label="Contact ${i + 1} email">`).join('') + '</div>';
   $('#notes').innerHTML = C.notes.map((n, i) => `<label><b>Note ${i + 1}</b><textarea id="n${i}" data-n="${i}" rows="3">${esc(n)}</textarea></label>`).join('');
@@ -644,8 +644,8 @@ function preview(){
     (A.body || []).forEach(p => para(p, /^\[.*\]$/.test(p) ? 'd' : 'n')); blank(); seeAlso(['contact', 'j', 'eden', 'links']); }
   if (v === 'eden'){ cmd('eden'); blank(); big(E.title || 'Eden'); at(2, [E.role || '', 'd']); blank();
     if (E.line){ para(E.line, 'b'); blank(); } if (E.body){ para(E.body, 'n'); blank(); } seeAlso(['contact', 'j', 'about']); }
-  if (v === 'j'){ cmd('j'); blank(); big(J.title || 'J'); at(2, [J.role || '', 'd']); blank(); para(J.line || '', 'b'); blank(); para(J.body || '', 'n'); blank();
-    card({ title: 'J', note: 'j.txt', items: [...J.facts.filter(f => f[0] || f[1]).map(f => ({ label: f[0], value: f[1] })), { label: 'site', value: bare(J.url || 'https://risingfounder.net'), act: 1, hint: 'open' }] });
+  if (v === 'j'){ cmd('j'); blank(); big(J.title || 'Rionium'); at(2, [J.role || '', 'd']); blank(); para(J.line || '', 'b'); blank(); para(J.body || '', 'n'); blank();
+    card({ title: 'Rionium', note: 'j.txt', items: [...J.facts.filter(f => f[0] || f[1]).map(f => ({ label: f[0], value: f[1] })), { label: 'site', value: bare(J.url || 'https://risingfounder.net'), act: 1, hint: 'open' }] });
     blank(); seeAlso(['contact', 'eden', 'about']); }
   if (v === 'writing'){ cmd('writing'); blank(); head('writing', 'writing/'); blank();
     const all = C.writing.posts, pub = all.filter(p => p.status === 'published').sort((a, b) => (b.date || '').localeCompare(a.date || ''));

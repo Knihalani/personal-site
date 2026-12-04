@@ -15,7 +15,7 @@ MAC.CONTENT = {
     "url": "https://geteden.pages.dev"
   },
   "j": {
-    "title": "Rionium: Rising Founder",
+    "title": "Rionium",
     "role": "Co-founder",
     "line": "first chance for young founders globally",
     "body": "A free, remote, three-month program for ambitious founders aged 23 and under, anywhere in the world\n\nWe wanna give the next gen of founders the resources, network and support they need to succeed beyond what they could achieve alone",
