@@ -738,11 +738,11 @@ M.createTerminal = function createTerminal(opts){
     eden: E.url || 'https://geteden.pages.dev',
   };
   const EMAILS = (Array.isArray(C.contact) && C.contact.length) ? C.contact : (C.contact && Array.isArray(C.contact.emails) && C.contact.emails.length) ? C.contact.emails : [
-    { label: 'J', email: 'kaiav@risingfounder.net' },
+    { label: 'Rionium', email: 'kaiav@risingfounder.net' },
     { label: 'Everything else', email: 'kaiav.nihalani@gmail.com' },
   ];
   const OPEN = [
-    { name: 'j', url: URLS.j, alias: ['risingfounder', 'rising'], kw: ['rising founder'], label: bare(URLS.j), title: 'J', short: bare(URLS.j) },
+    { name: 'j', url: URLS.j, alias: ['rionium', 'risingfounder', 'rising'], kw: ['rising founder'], label: bare(URLS.j), title: 'Rionium', short: bare(URLS.j) },
     { name: 'linkedin', url: URLS.linkedin, label: bare(URLS.linkedin), title: 'LinkedIn', short: C.name || 'profile' },
     { name: 'x', url: URLS.x, alias: ['twitter'], label: bare(URLS.x), title: 'X', short: '@' + bare(URLS.x).replace(/^(x|twitter)\.com\//, '') },
     { name: 'gh', url: URLS.gh, alias: ['github', 'repo', 'source'], label: bare(URLS.gh), title: 'GitHub', short: bare(URLS.gh).replace(/^github\.com\//, '') },
@@ -954,7 +954,7 @@ M.createTerminal = function createTerminal(opts){
         .para(J.line || '', 'b').blank().para(J.body || '', 'n').blank();
       if (TAP && URLS.j) o.at(2, ['[ visit ' + bare(URLS.j) + ' ]', 'b', { url: URLS.j }]).blank();   // phones: one clear button, before the details
       o
-        .card({ title: 'J', items: [...(J.facts || []).map(f => ({ label: f[0], value: f[1] })),
+        .card({ title: 'Rionium', items: [...(J.facts || []).map(f => ({ label: f[0], value: f[1] })),
           { label: 'site', value: bare(URLS.j), full: URLS.j, url: URLS.j, hint: 'open' }] }).blank();
       o.line(['see also  ', 'f'], ...chips(['contact', 'eden', 'about'], 'n')).blank();
       return o;
@@ -1445,7 +1445,7 @@ M.createTerminal = function createTerminal(opts){
     walk(HOME);
     const shown = n => !n.hidden;
     const ncmd = Object.values(M.TERM.cmds).filter(c => c && shown(c)).length + Object.keys(M.TERM.apps).filter(n => !M.TERM.cmds[n] && shown(M.TERM.apps[n])).length;
-    const roles = String(A.role || [E.role && E.title && E.role + ' of ' + E.title, J.role && 'Co-founder of J'].filter(Boolean).join(' · ')).split(/\s*·\s*/).filter(Boolean);
+    const roles = String(A.role || [E.role && E.title && E.role + ' of ' + E.title, J.role && 'Co-founder of Rionium'].filter(Boolean).join(' · ')).split(/\s*·\s*/).filter(Boolean);
     return [['OS', 'KNOS 1.04'], ['Host', 'KN-84'], ['Uptime', uptimeStr()], ['Shell', 'sh, ' + ncmd + ' commands'], ['Terminal', 'vt320, ' + COLS + 'x' + ROWS],
       ['Font', 'VT323'], ['Files', files + ' in ~'], ['User', C.name || 'Kaiav'], ...roles.map((r, i) => [i ? '' : 'Role', r])];
   }
@@ -1867,7 +1867,7 @@ M.createTerminal = function createTerminal(opts){
 
     /* ---- the scroller's words: the name, J, Eden, and how to look around ---- */
     function scrollText(){
-      const parts = [C.name, J.line && 'co-founder of J - ' + J.line, E.line && 'founder of Eden - ' + E.line];
+      const parts = [C.name, J.line && 'co-founder of Rionium - ' + J.line, E.line && 'founder of Eden - ' + E.line];
       return '  ' + parts.filter(Boolean).join('  ···  ') + '  ···  ';
     }
     /* ---- stars: a box of them flying at the viewer ---- */
@@ -1925,7 +1925,7 @@ M.createTerminal = function createTerminal(opts){
       { const gap = 5.5, tw = LO.w1.sw + LO.w2.sw + gap; LO.uHead = Math.min(W * .7 / tw, h * .075 / 6); LO.hx1 = cx - tw * LO.uHead / 2 + LO.w1.sw * LO.uHead / 2; LO.hx2 = cx + tw * LO.uHead / 2 - LO.w2.sw * LO.uHead / 2; LO.hy = h * .1; }
       LO.n16 = mkLine(String((/(\d+)\s*y\/o/i.exec(String((A.body || []).join(' '))) || [0, '16'])[1]));
       LO.u16 = uFit(LO.n16, W * .62, h * .56);
-      const jt = String(J.title || 'J').split(':')[0].trim() || 'J', et = String(E.title || 'Eden').split(':')[0].trim() || 'Eden';
+      const jt = String(J.title || 'Rionium').split(':')[0].trim() || 'Rionium', et = String(E.title || 'Eden').split(':')[0].trim() || 'Eden';
       LO.J = mkLine(jt); LO.uJ = uFit(LO.J, W * .5, h * .5);
       LO.cof = mkLine(J.role || 'Co-founder'); LO.uCof = uFit(LO.cof, W * .8, h * .1);
       LO.young = mkLine('YOUNG'); LO.founders = mkLine('FOUNDERS'); LO.uYF = uFit(LO.founders, W * .84, h * .17);
@@ -4310,7 +4310,7 @@ M.createTerminal = function createTerminal(opts){
     if (TAP && RETURNING){ pageRow = null; page = ''; pages = []; goHome('', 'welcome back'); blinkT0 = now; dirty = true; return; }
     const w = landingRows();
     pageRow = null; page = ''; pages = [];
-    emit(w, (C.name || '') + '. ' + (A.role || '') + '. An animated intro: the name, Co-founder of J, Founder of Eden, Just start, then the letters K N slam down over copper bars while a message scrolls along the bottom. Type help and press Enter to get started.');
+    emit(w, (C.name || '') + '. ' + (A.role || '') + '. An animated intro: the name, Co-founder of Rionium, Founder of Eden, Just start, then the letters K N slam down over copper bars while a message scrolls along the bottom. Type help and press Enter to get started.');
     blinkT0 = now; dirty = true;
   }
 
