@@ -29,12 +29,12 @@ function openPost(id){
   if (M.reader && !(M.reader.isOpen && M.reader.current === slug)) M.reader.open(slug);
   return true;
 }
-/* deep links: #about, #j, #eden, #writing, #contact, #links, #help run that command; #post/<slug> opens the reader.
+/* deep links: #about, #rionium (#j still works), #eden, #writing, #contact, #links, #help run that command; #post/<slug> opens the reader.
    Anything else in the hash is ignored (a link never runs an arbitrary command line) */
 function deepLinks(getTerm, signal){
   const fromHash = () => {
     const id = location.hash.slice(1), t = getTerm();
-    if (!openPost(id) && /^(about|j|eden|writing|contact|links|help)$/.test(id) && t.run) t.run(id);
+    if (!openPost(id) && /^(about|j|rionium|eden|writing|contact|links|help)$/.test(id) && t.run) t.run(id === 'j' ? 'rionium' : id);
   };
   addEventListener('hashchange', fromHash, { signal });
   return fromHash;
@@ -770,7 +770,7 @@ function flat(prev){   // prev: the 3D layout's terminal, when the 3D view gives
   function phone(){
     const strip = keys.el.querySelector('.sk'), foldBtn = keys.el.querySelector('.fold'), toastEl = $('#toast');
     /* the pages on the strip: writing only once something is published */
-    const pages = () => ['about', 'j', 'eden', ...(M.reader && M.reader.posts && M.reader.posts().length ? ['writing'] : []), 'contact', 'links', 'help'];
+    const pages = () => ['about', 'rionium', 'eden', ...(M.reader && M.reader.posts && M.reader.posts().length ? ['writing'] : []), 'contact', 'links', 'help'];
     const STRIP_ONLY = /^(timer|clock)$/;
     const SVG = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
     const keyEv = (key, type) => ({ type, key, code: key === ' ' ? 'Space' : key, repeat: false, isComposing: false, ctrlKey: false, altKey: false, metaKey: false, shiftKey: false, synthetic: true, preventDefault(){}, stopPropagation(){} });

@@ -742,12 +742,12 @@ M.createTerminal = function createTerminal(opts){
     { label: 'Everything else', email: 'kaiav.nihalani@gmail.com' },
   ];
   const OPEN = [
-    { name: 'j', url: URLS.j, alias: ['rionium', 'risingfounder', 'rising'], kw: ['rising founder'], label: bare(URLS.j), title: 'Rionium', short: bare(URLS.j) },
+    { name: 'rionium', url: URLS.j, alias: ['j', 'risingfounder', 'rising'], kw: ['rising founder'], label: bare(URLS.j), title: 'Rionium', short: bare(URLS.j) },
     { name: 'linkedin', url: URLS.linkedin, label: bare(URLS.linkedin), title: 'LinkedIn', short: C.name || 'profile' },
     { name: 'x', url: URLS.x, alias: ['twitter'], label: bare(URLS.x), title: 'X', short: '@' + bare(URLS.x).replace(/^(x|twitter)\.com\//, '') },
     { name: 'gh', url: URLS.gh, alias: ['github', 'repo', 'source'], label: bare(URLS.gh), title: 'GitHub', short: bare(URLS.gh).replace(/^github\.com\//, '') },
   ];
-  const LINKLIST = () => OPEN.filter(o => o.name !== 'j');
+  const LINKLIST = () => OPEN.filter(o => o.name !== 'rionium');
   const wrapT = (t, w = 50) => wrap(t, w).join('\n');
   // reader.js owns the post list (published only, newest first) and the slugs, so both always agree
   const R = M.reader || { posts: () => [], slugOf: p => String(p.slug || p.id || '') };
@@ -763,7 +763,7 @@ M.createTerminal = function createTerminal(opts){
   const TEXT = {
     about: () => [C.name, A.role, '', ...(A.body || []).map(p => wrapT(p))].filter(x => x != null).join('\n') + '\n',
     eden: () => [E.title || 'Eden', E.role, '', E.line, E.body ? '\n' + E.body : null, '', URLS.eden].filter(x => x != null).join('\n') + '\n',
-    j: () => [J.title || 'Rionium', J.role, '', J.line, wrapT(J.body || ''), '', ...(J.facts || []).map(f => pad(f[0], 9) + f[1]), '', J.url].filter(x => x != null).join('\n') + '\n',
+    rionium: () => [J.title || 'Rionium', J.role, '', J.line, wrapT(J.body || ''), '', ...(J.facts || []).map(f => pad(f[0], 9) + f[1]), '', J.url].filter(x => x != null).join('\n') + '\n',
     links: () => LINKLIST().map(t => pad(t.name, 10) + t.url).join('\n') + '\n',
     writing: () => posts().length ? posts().map(p => [p.date, p.title, p.summary && wrapT(p.summary), p.html ? 'read ' + slugOf(p) : p.url].filter(Boolean).join('\n')).join('\n\n') + '\n' : 'nothing published yet\n',
   };
@@ -774,7 +774,7 @@ M.createTerminal = function createTerminal(opts){
     '## things to try', '',
     '  about       who ' + (C.name ? C.name.split(' ')[0] : 'Kaiav') + ' is',
     '  eden        ' + (E.line || E.title || 'Eden'),
-    '  j           ' + (J.title || 'Rionium'),
+    '  rionium     ' +(J.title || 'Rionium'),
     ...(posts().length ? ['  writing     posts'] : []),
     '  links       LinkedIn, X and GitHub',
     '  contact     email addresses',
@@ -807,7 +807,7 @@ M.createTerminal = function createTerminal(opts){
     { path: HOME + '/README.md', text: README },
     { path: HOME + '/about.txt', text: TEXT.about(), doc: 'about' },
     { path: HOME + '/eden.txt', text: TEXT.eden(), doc: 'eden' },
-    { path: HOME + '/j.txt', text: TEXT.j(), doc: 'j' },
+    { path: HOME + '/rionium.txt', text: TEXT.rionium(), doc: 'rionium' },
     { path: HOME + '/links.txt', text: TEXT.links(), doc: 'links' },
     ...posts().map(p => ({ path: HOME + '/writing/' + (p.date ? p.date + '-' : '') + (slugOf(p) || 'post') + '.txt',
       text: [p.title, p.date, '', p.summary && wrapT(p.summary), '', p.html ? 'read ' + slugOf(p) : p.url].filter(x => x != null).join('\n') + '\n' })),
@@ -862,7 +862,7 @@ M.createTerminal = function createTerminal(opts){
       .flow(PAGE_WORDS.filter(w => w !== 'writing' || posts().length).map(w => [chip(w, 'b')]), '  ')   // (writing once something is published, as in help and the phone menu)
       .blank();
   }
-  const PAGE_WORDS = ['about', 'j', 'eden', 'writing', 'contact', 'links'];
+  const PAGE_WORDS = ['about', 'rionium', 'eden', 'writing', 'contact', 'links'];
   /* phones: home is a title card over a boot-disk menu of big rows: tap one, or press its number; the arrows move the
      bar and return opens it. The prompt still works under it */
   let homeMenu = null, homeBar = true;   // homeBar: the menu's bar is shown (nothing typed)
@@ -873,7 +873,7 @@ M.createTerminal = function createTerminal(opts){
     o.big(C.name || '', 'b').line([A.role || [E.role && 'Founder of ' + E.title, J.title].filter(Boolean).join(' \u00b7 '), 'n']);
     if (note && tight) o.line([note, 'd']); o.blank();
     if (note && !tight) o.line([note, 'd']).blank();
-    const items = [['about', 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is'], ['j', J.line || J.title || 'Rionium'], ['eden', E.line || E.title || 'Eden'],
+    const items = [['about', 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is'], ['rionium', J.line || J.title || 'Rionium'], ['eden', E.line || E.title || 'Eden'],
       ...(posts().length ? [['writing', 'posts']] : []), ['contact', 'email addresses'], ['links', 'LinkedIn, X and GitHub'], ['games', 'snake, tetris, breakout, typing', 'play']];
     const m = { items, rows: [], sel: 0, top: o.rows[0] };
     const wide = tight;   // and one line a row, so the whole menu shows
@@ -938,7 +938,7 @@ M.createTerminal = function createTerminal(opts){
     about(o){
       o.blank().head('about', 'about.txt').blank().big(C.name || '').line([A.role || '', 'n']).blank();
       for (const p of A.body || []) o.para(p, /^\[.*\]$/.test(p) ? 'd' : 'n');
-      o.blank().line(['see also  ', 'f'], ...chips(['contact', 'j', 'eden', 'links'], 'n')).blank();
+      o.blank().line(['see also  ', 'f'], ...chips(['contact', 'rionium', 'eden', 'links'], 'n')).blank();
       return o;
     },
     eden(o){
@@ -947,10 +947,10 @@ M.createTerminal = function createTerminal(opts){
       if (E.body) o.para(E.body, 'n').blank();
       if (TAP && URLS.eden) o.at(2, ['[ visit ' + bare(URLS.eden) + ' ]', 'b', { url: URLS.eden }]).blank();   // phones: one clear button, before the details
       o.card({ title: 'Eden', items: [{ label: 'site', value: bare(URLS.eden), full: URLS.eden, url: URLS.eden, hint: 'open' }] }).blank();
-      return o.line(['see also  ', 'f'], ...chips(['contact', 'j', 'about'], 'n')).blank();
+      return o.line(['see also  ', 'f'], ...chips(['contact', 'rionium', 'about'], 'n')).blank();
     },
-    j(o){
-      o.blank().head('j', 'j.txt').blank().big(J.title || 'Rionium').line([J.role || '', 'd']).blank()
+    rionium(o){
+      o.blank().head('rionium', 'rionium.txt').blank().big(J.title || 'Rionium').line([J.role || '', 'd']).blank()
         .para(J.line || '', 'b').blank().para(J.body || '', 'n').blank();
       if (TAP && URLS.j) o.at(2, ['[ visit ' + bare(URLS.j) + ' ]', 'b', { url: URLS.j }]).blank();   // phones: one clear button, before the details
       o
@@ -962,18 +962,18 @@ M.createTerminal = function createTerminal(opts){
     writing(o){
       o.blank().head('writing', 'writing/').blank();
       const ps = posts();
-      if (!ps.length) return o.at(2, ['nothing published yet', 'n']).blank().line(['see also  ', 'f'], ...chips(['about', 'j', 'eden', 'contact'], 'n')).blank();
+      if (!ps.length) return o.at(2, ['nothing published yet', 'n']).blank().line(['see also  ', 'f'], ...chips(['about', 'rionium', 'eden', 'contact'], 'n')).blank();
       /* one row per post: date, title; narrow screens stack them and add the summary. A post with html opens
          the reader; one with only a url opens the link */
       o.card({ title: 'POSTS', note: ps.length + (ps.length === 1 ? ' post' : ' posts'), verb: 'read', items: ps.map(p => ({
         label: p.date || '', value: p.title || 'Untitled', post: p.html ? slugOf(p) : null, url: p.html ? null : p.url || null,
         full: p.title || '', sub: p.summary || '', hint: p.html ? 'read' : p.url ? 'open' : '' })) }).blank()
-        .line(['see also  ', 'f'], ...chips(['about', 'j', 'eden', 'contact'], 'n')).blank();
+        .line(['see also  ', 'f'], ...chips(['about', 'rionium', 'eden', 'contact'], 'n')).blank();
       return o;
     },
     links(o){
       o.blank().head('links', 'links.txt').blank().card({ title: 'PROFILES', items: LINKLIST().map(t => ({ label: t.title, value: t.short, full: t.url, url: t.url, hint: 'open' })) })
-        .blank().at(2, ['see also  ', 'f'], ...chips(['contact', 'j'], 'n'), ...(TAP ? [] : [['  ', 'f'], ['open <name>', 'n']])).blank();
+        .blank().at(2, ['see also  ', 'f'], ...chips(['contact', 'rionium'], 'n'), ...(TAP ? [] : [['  ', 'f'], ['open <name>', 'n']])).blank();
       return o;
     },
   };
@@ -1023,10 +1023,11 @@ M.createTerminal = function createTerminal(opts){
          opts and ex for the manual. Registered commands with the same name win. ---- */
   const B = {};
   const def = (name, d) => { B[name] = d; };
-  const doc = name => ({ g: 'read', desc: name === 'about' ? 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is' : name === 'eden' ? 'Eden. ' + (E.line || '') : name === 'j' ? J.title || 'Rionium' : name === 'writing' ? 'posts' : 'LinkedIn, X and GitHub',
+  const doc = name => ({ g: 'read', desc: name === 'about' ? 'who ' + ((C.name || 'Kaiav').split(' ')[0]) + ' is' : name === 'eden' ? 'Eden. ' + (E.line || '') : name === 'rionium' ? J.title || 'Rionium' : name === 'writing' ? 'posts' : 'LinkedIn, X and GitHub',
     usage: name, run(argv, io){ if (io.tty){ const o = DOCS[name](out()); io.rich(o); if (o.lastCard && o.lastCard.acts.length) return io.pick(o.lastCard); } else io.write(TEXT[name]()); } });
-  for (const n of ['about', 'j', 'eden', 'writing', 'links']) def(n, doc(n));
-  def('open', { g: 'read', desc: 'open a link: a url, ' + OPEN.map(o => o.name).join(', '), usage: 'open <url | j | gh | linkedin | x>', ex: ['open j', 'open https://risingfounder.net'], run(argv, io){
+  for (const n of ['about', 'rionium', 'eden', 'writing', 'links']) def(n, doc(n));
+  def('j', Object.assign({}, doc('rionium'), { hidden: true }));   // (the old name still works, unlisted)
+  def('open', { g: 'read', desc: 'open a link: a url, ' + OPEN.map(o => o.name).join(', '), usage: 'open <url | rionium | gh | linkedin | x>', ex: ['open rionium', 'open https://risingfounder.net'], run(argv, io){
     if (argv[1] === 'post') return B.read.run(['read', ...argv.slice(2)], io);
     const q = argv.slice(1).join(' ').trim();
     if (!q){
@@ -1092,7 +1093,7 @@ M.createTerminal = function createTerminal(opts){
       io.rich(o); return;
     }
     const o = out().blank().head('contact').blank().card({ title: 'EMAIL', verb: 'copy', items: EMAILS.map(e => ({ label: e.label, value: e.email, copy: e.email, hint: 'copy' })) }).blank()
-      .line(['see also  ', 'f'], ...chips(['about', 'links', 'j'], 'n')).blank();
+      .line(['see also  ', 'f'], ...chips(['about', 'links', 'rionium'], 'n')).blank();
     io.rich(o); return io.pick(o.lastCard);
   } });
   def('back', { g: 'read', desc: 'the page before this one', usage: 'back',
@@ -1148,7 +1149,7 @@ M.createTerminal = function createTerminal(opts){
   } });
   def('pwd', { g: 'files', desc: 'print the working directory', usage: 'pwd', run(argv, io){ io.write(cwd + '\n'); } });
   const lsName = n => /[\s'"\\|&;<>$`#]/.test(n) ? "'" + n.replace(/'/g, "'\\''") + "'" : n;   // ls quotes names a shell would split, as GNU ls does
-  def('cat', { g: 'files', desc: 'print files', usage: 'cat [-n] [file...]', opts: [['-n', 'number the lines']], ex: ['cat README.md', 'cat j.txt | grep founders'], run(argv, io){
+  def('cat', { g: 'files', desc: 'print files', usage: 'cat [-n] [file...]', opts: [['-n', 'number the lines']], ex: ['cat README.md', 'cat rionium.txt | grep founders'], run(argv, io){
     const { o, a } = getopts(argv.slice(1));
     if (a.length === 1 && io.tty && !o.n){ const n = FS.node(a[0]); if (n && n.g && n.doc && DOCS[n.doc]){ io.rich(DOCS[n.doc](out())); return; } }
     let k = 0;
@@ -3364,7 +3365,7 @@ M.createTerminal = function createTerminal(opts){
   const SHELL_BUILTIN = ['cd', 'alias', 'unalias', 'history', 'exit', 'help', 'echo', 'pwd'];
   // a later terminal (the flat layout after a context loss) replaces the earlier one's built-ins, which close over its state
   for (const [n, c] of Object.entries(B)){ const had = M.TERM.cmds[n]; if (!had || had._b){ c._b = true; M.TERM.cmds[n] = c; } }
-  const CONTENT_KW = { about: ['bio', 'kaiav', 'me'], eden: ['agents', 'context'], j: ['rising', 'rising founder', 'jose'], writing: ['blog', 'posts', 'essays'], links: ['linkedin', 'twitter', 'social', 'contact'] };
+  const CONTENT_KW = { about: ['bio', 'kaiav', 'me'], eden: ['agents', 'context'], rionium: ['rionium', 'rising', 'rising founder', 'jose'], writing: ['blog', 'posts', 'essays'], links: ['linkedin', 'twitter', 'social', 'contact'] };
   /* everything you can type as a command, read fresh each time so late registrations count */
   function cmdItems(){
     const items = [];
@@ -3924,7 +3925,7 @@ M.createTerminal = function createTerminal(opts){
     }
     return l;
   }
-  const KEYWORDS = [['contact', ['contact', 'email', 'reach', 'hire']], ['eden', ['eden']], ['j', ['j', 'founder', 'founders', 'rising']],
+  const KEYWORDS = [['contact', ['contact', 'email', 'reach', 'hire']], ['eden', ['eden']], ['rionium', ['rionium', 'j', 'founder', 'founders', 'rising']],
     ['writing', ['posts', 'post', 'blog', 'writing']], ['links', ['links', 'linkedin', 'twitter', 'x', 'socials', 'social']],
     ['about', ['who', 'about', 'yourself']], ['help', ['help', 'how', 'what can']]];
   /* a rewritten line says what it ran, quietly, before the output */
@@ -3987,7 +3988,7 @@ M.createTerminal = function createTerminal(opts){
     if (!ents) return { kind: 'path', q, from: i + slash + 1, items: [] };
     return { kind: 'path', q, from: i + slash + 1, items: ents.filter(e => (uq[0] === '.' || e.name[0] !== '.') && (cname !== 'cd' || e.dir)).map(e => ({ name: shEsc(e.name) + (e.dir ? '/' : '') })) };
   }
-  const VISITOR = new Set(['help', 'about', 'j', 'eden', 'contact', 'links', 'writing']);
+  const VISITOR = new Set(['help', 'about', 'rionium', 'eden', 'contact', 'links', 'writing']);
   function candidates(ctx){
     if (!ctx) return [];
     if (ctx.kind === 'path'){
