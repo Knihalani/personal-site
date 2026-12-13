@@ -31,7 +31,7 @@ body.phone::before{ content: ""; position: fixed; top: 0; left: 0; right: 0; hei
 #mute:focus-visible{ outline: 2px solid rgba(233,226,208,.85); outline-offset: 2px; color: var(--fg) } .fk:focus-visible{ outline: 2px solid #5f8f55; outline-offset: 1px }
 #kbd{ position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; resize: none }
 .sr{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
-#loading{ position: fixed; inset: 0; display: grid; place-items: center; color: var(--dim); font: 500 11px var(--mono); letter-spacing: .3em; text-transform: uppercase; transition: opacity .35s; z-index: 3; background: var(--bg) }
+#loading{ position: fixed; inset: 0; display: grid; place-items: center; color: var(--dim); font: 400 15px/1 Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .06em; transition: opacity .35s; z-index: 3; background: var(--bg) }
 #loading.gone{ opacity: 0; pointer-events: none }
 /* phones: no black page while the fonts come in; the machine's shape is there from the first paint, its tube dark */
 html.coarse, html.coarse body{ background: #15120f }
